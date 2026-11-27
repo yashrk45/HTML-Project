@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocketbook - Student Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Pocketbook</a>
+      <nav>
+        <a href="index.html" class="nav-link active">Overview</a>
+        <a href="expenses.html" class="nav-link">Expenses</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-title">
+      <h1 id="month-title">This month</h1>
+      <p>Set a monthly budget and see where your money is going.</p>
+    </section>
+
+    <section class="summary" aria-label="Monthly summary">
+      <div class="summary-item"><span class="label">Spent</span><strong id="spent-amount">₹0</strong></div>
+      <div class="summary-item"><span class="label">Budget</span><strong id="budget-amount">Not set</strong></div>
+      <div class="summary-item"><span class="label" id="remaining-label">Left</span><strong id="remaining-amount">-</strong></div>
+      <div class="progress-wrap">
+        <div class="progress" role="progressbar" aria-label="Budget used" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <p class="hint" id="progress-text"></p>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <h2>Monthly budget</h2>
+        <form id="budget-form" novalidate>
+          <label for="budget-input">Amount (₹)</label>
+          <input type="number" id="budget-input" min="1" step="1" placeholder="e.g. 8000">
+          <p class="error" id="budget-error"></p>
+          <button type="submit" class="btn">Save budget</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Where it went</h2>
+        <ul class="breakdown" id="breakdown-list"></ul>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Latest expenses</h2>
+        <a href="expenses.html" class="btn btn-outline">Add expense</a>
+      </div>
+      <ul class="expense-list" id="recent-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Pocketbook - your data stays in this browser.</div>
+  </footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
